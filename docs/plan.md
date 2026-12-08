@@ -73,6 +73,7 @@
   - `!nvidia-smi` shows a T4, and `import torch; torch.cuda.is_available()` is `True`.
   - `!git clone https://github.com/<you>/potato-plant-checker.git` works.
   - **The way back:** write a small dummy file on the runtime and get it onto the Mac. First try the extension's "Mount Google Drive to Server" command (write the file into Drive, download it from drive.google.com). If that doesn't work in your version of the extension, the fallback is to open the same notebook in browser Colab (colab.research.google.com), where `google.colab.files.download()` works. Write down which route works. Task 6 uses it for the model files.
+  - **Result (6 Dec):** T4 works. Way back: Colab sidebar → **Contents** → right-click the file → **Download...** (no Drive needed). Way in: right-click a file in the VS Code Explorer → **Upload to Colab**. Fixes needed: choose GPU → T4 when creating the server; Developer: Reload Window after removing a server; keep the Jupyter and Colab extensions updated.
 - [ ] **Step 8:** Message the contact: ask for 30 to 50 potato plant photos taken as he normally would, each with his own label (healthy, early blight, late blight, pest, or "not sure"), and whether the photos can be shown publicly.
 
 ### Task 1: Download and prepare data
