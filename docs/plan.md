@@ -172,6 +172,7 @@ def test_matches_torchvision_eval_transform():
 - [ ] **Step 2:** Load `data/manifest.csv`. Table and bar chart of counts per label × source and per split.
 - [ ] **Step 3:** A grid of 4 sample images per label × source. Write down what you see: do Tanzanian and Indonesian photos look different (distance, background, light)? This sets up Task 5.
 - [ ] **Step 4:** Image stats from the raw files: width/height distribution per source, mean brightness per class and source.
+  - **Decision (17 Dec):** raw photos exist only on the Mac, but Task 4 runs this notebook on Colab. Wrap these cells in `if Path("data/raw").exists(): ... else: print("Skipped: raw photos are only on the Mac")`. Their output stays saved from the Mac run, and "restart and run all" still works on Colab. The Colab setup cell goes at the top of the notebook (Task 4), guarded so it only runs on Colab.
 - [ ] **Step 5:** Note the class imbalance (pest 611 vs late_blight 1,347) and how you will handle it (class weights in the loss, macro F1 as metric).
 - [ ] **Step 6: Verify:** "Restart and run all" works with no errors. Commit `Add EDA`.
 
