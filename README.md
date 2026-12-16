@@ -5,7 +5,14 @@ ML Zoomcamp 2026 capstone 1.
 
 ## Data
 
-The data is not in this repo. You need two public datasets, both licensed CC BY 4.0.
+**Shortcut (recommended for reviewers):** the prepared images and manifest
+(87 MB) are at [processed.zip](https://drive.google.com/file/d/1KSpUye31oShGUBDD8P7Bn4KpYoON6p-g/view?usp=sharing).
+Unzip it in the repo root with `unzip processed.zip`. This skips both
+downloads (about 8 GB) and `prepare_data.py`.
+
+**Full route:** the data is not in this repo. You need two public datasets,
+both licensed CC BY 4.0.
+
 
 **1. Tanzania potato photos** (early blight, late blight, healthy). About 7.2 GB, from Zenodo record 8286529:
 
