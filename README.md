@@ -207,6 +207,14 @@ git clone https://github.com/Rpvermaak/potato-plant-checker.git
 cd potato-plant-checker
 uv sync                                  # all dependencies from uv.lock, incl. the dev group
 uv run pytest                            # 17 tests (1 is skipped until you have the data)
+
+`uv sync` creates a virtual environment in `.venv/` with the exact versions from `uv.lock`.
+Either put `uv run` in front of each command (as below), or activate the environment once:
+
+    source .venv/bin/activate        # macOS / Linux
+    .venv\Scripts\activate           # Windows
+
+and then run the commands without `uv run` (for example `pytest`, `python train.py`).
 ```
 
 Then get the data (see [Getting the data](#getting-the-data)) and:
@@ -214,6 +222,11 @@ Then get the data (see [Getting the data](#getting-the-data)) and:
 ```bash
 uv run python train.py                   # trains, prints test macro F1, writes model/
 uv run uvicorn predict:app --port 9696   # then open http://localhost:9696/docs
+
+**The notebook:** `uv run jupyter lab notebook.ipynb` (or open it in VS Code and pick the `.venv`
+kernel). "Restart and run all" re-runs every experiment: 16 training runs of 10 epochs, a few minutes
+each on a GPU or Apple MPS, much longer on CPU. All outputs are saved in the notebook, so you can
+also just read it on GitHub.
 ```
 
 `train.py` writes `model/potato_checker.onnx` and `model/classes.json`. Both are already committed,
