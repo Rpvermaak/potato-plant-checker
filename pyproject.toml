@@ -1,7 +1,7 @@
 [project]
 name = "potato-plant-checker"
 version = "0.1.0"
-description = "Add your description here"
+description = "Potato plant photo checker: healthy, early blight, late blight or unsure"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
