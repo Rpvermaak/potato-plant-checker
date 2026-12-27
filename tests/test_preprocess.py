@@ -1,10 +1,9 @@
 import io
-
 import numpy as np
 import pytest
 import torchvision.transforms as T
 from PIL import Image
-
+from pathlib import Path
 from preprocess import IMAGE_SIZE, MEAN, STD, load_image, prepare_image
 
 # Any photo made by prepare_data.py.
@@ -48,6 +47,7 @@ def test_load_image_rejects_non_image():
     with pytest.raises(ValueError):
         load_image(b"%PDF-1.4 not an image")
 
+@pytest.mark.skipif(not Path(SAMPLE).exists(), reason="needs the data (processed.zip, see README)")
 def test_matches_torchvision_eval_transform():
     img = Image.open(SAMPLE)  # any processed image
     tv = T.Compose([T.Resize((224, 224)), T.ToTensor(), T.Normalize(MEAN, STD)])

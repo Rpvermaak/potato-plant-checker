@@ -206,7 +206,7 @@ Needs Python 3.12, [uv](https://docs.astral.sh/uv/) and (for the container) Dock
 git clone https://github.com/Rpvermaak/potato-plant-checker.git
 cd potato-plant-checker
 uv sync                                  # all dependencies from uv.lock, incl. the dev group
-uv run pytest                            # 17 tests
+uv run pytest                            # 17 tests (1 is skipped until you have the data)
 ```
 
 Then get the data (see [Getting the data](#getting-the-data)) and:
